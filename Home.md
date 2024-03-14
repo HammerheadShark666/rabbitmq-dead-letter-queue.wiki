@@ -136,4 +136,16 @@ is is directed to **demo-dead-letter-queue-2** queue.
 
 The code for **Consumer2.cs** can be found at [code](https://github.com/HammerheadShark666/swansong-backend/tree/main/SwanSong.Api)
 
+### RabbitMQConnection.cs
+
+The RabbitMQConnection class provides the connection to RabbitMQ.
+
+The code for **RabbitMQConnection.cs** can be found at [code](https://github.com/HammerheadShark666/swansong-backend/tree/main/SwanSong.Api)
+
+### Program.cs
+
+The Program file is the file that is run on starting the project.  The code in the file creates the connection to RabbitMq, sets up the 
+consumers and publishes a message via the Producer, for the consumers to consume.
+
+The code for **Program.cs** can be found at [code](https://github.com/HammerheadShark666/swansong-backend/tree/main/SwanSong.Api)
 
