@@ -22,37 +22,86 @@ RabbitMQ is setup as in the diagram below.
 
 The demo-dead-letter-exchange binds to demo-queue-1 and demo-queue-2 queues.
 
-Both the queues then link to the dead letter exchanges (dead-letter-exchange-1, dead-letter-exchange-2) via the x-dead-letter-exchange argument
+Both the queues then link to the dead letter exchanges (demo-dead-letter-exchange-1, demo-dead-letter-exchange-2) via the x-dead-letter-exchange argument
 in the queues (demo-queue-1 and demo-queue-2).
 
-The two dead letter exchanges (dead-letter-exchange-1, dead-letter-exchange-2), then bind to the dead letter queues (demo-dead-letter-queue-1 and demo-dead-letter-queue-2).
+The two dead letter exchanges (demo-dead-letter-exchange-1, demo-dead-letter-exchange-2), then bind to the dead letter queues (demo-dead-letter-queue-1 and demo-dead-letter-queue-2).
 
 <img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/2c6fefef-cf44-4037-8d34-d803afe044a8" width="50%"> 
-
-
-
+ 
 # Exchanges
 
+Three exchanges are setup, one is to receive the published messages, and the other two are to push the failed message through to 
+put in the dead letter queues.
 
 <img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/6dab4846-af5a-40be-bdf8-1641d8aec7e7" width="50%"> 
  
+### <u>demo-dead-letter-exchange</u>
 
-<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/9bf2210a-a03c-4cb0-a1f0-d7739d543b84" width="50%"> 
-<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/40c3a3f8-9e48-4fd6-9ca1-d880cb89f151" width="50%"> 
-<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/e808bf54-bdd3-43b8-88c7-9f168937c780" width="50%"> 
+The demo-dead-letter-exchange is a fanout durable exchange that binds to the demo-queue-1 and demo-queue-2 via the demo-queue routing key.
+
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/9bf2210a-a03c-4cb0-a1f0-d7739d543b84" width="40%"> 
+
+### <u>demo-dead-letter-exchange-1</u>
+
+The demo-dead-letter-exchange-1 is a fanout durable, internal exchange that binds to the demo-dead-letter-queue-1.
+
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/40c3a3f8-9e48-4fd6-9ca1-d880cb89f151" width="40%"> 
+
+### <u>demo-dead-letter-exchange-2</u>
+
+The demo-dead-letter-exchange-2 is a fanout durable, internal exchange that binds to the demo-dead-letter-queue-2.
+
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/e808bf54-bdd3-43b8-88c7-9f168937c780" width="40%"> 
  
- # Queues
+# Queues
+
+Four queues are setup, two are to receive the published messages, and the other two the dead letter queues.
 
 <img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/10ac7f9d-e677-42ac-888a-b7830f2e8ffa" width="50%"> 
 
 ## Main Queues
 
-<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/6cbb6a1f-d437-487a-9d06-a8701619bb85" width="50%"> 
-<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/8e745f0f-4663-49bc-8182-c307fb326e18" width="50%"> 
+### <u>demo-queue-1</u>
 
+The demo-queue-1 queue is a durable queue, that binds to the demo-dead-letter-exchange.
+
+The queue takes the arguments:
  
+* x-dead-letter-exchange: demo-dead-letter-exchange-1 
+* x-queue-mode:lazy 
 
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/6cbb6a1f-d437-487a-9d06-a8701619bb85" width="50%"> 
+
+### <u>demo-queue-2</u>
+
+The demo-queue-2 queue is a durable queue, that binds to the demo-dead-letter-exchange.
+
+The queue takes the arguments:
+ 
+* x-dead-letter-exchange: demo-dead-letter-exchange-2
+* x-queue-mode:lazy 
+
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/8e745f0f-4663-49bc-8182-c307fb326e18" width="50%"> 
+ 
 ## Dead Letter Queues
+
+### <u>demo-dead-letter-queue-1</u>
+
+The demo-dead-letter-queue-1 queue is a durable queue, that binds to the demo-dead-letter-exchange-1.
+
+The queue takes the arguments:
+  
+* x-queue-mode:lazy 
  
 <img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/085e8265-e8b8-4981-9e90-56c03eab6f59" width="50%"> 
+
+### <u>demo-dead-letter-queue-2</u>
+
+The demo-dead-letter-queue-2 queue is a durable queue, that binds to the demo-dead-letter-exchange-2.
+
+The queue takes the arguments:
+  
+* x-queue-mode:lazy 
+
 <img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/acc85d50-b395-4b7b-86f2-72194a50bd53" width="50%"> 
