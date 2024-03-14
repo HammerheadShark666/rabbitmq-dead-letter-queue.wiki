@@ -6,27 +6,35 @@ This project demonstrates how to setup and use RabbitMQ dead letter queuing for 
 
 The diagram below shows the process of the processing and consuming messages through a fanout exchange in RabbitMQ.
 
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/90f33f52-1e90-4e9a-8a1f-3ba78e8798e0" width="50%"> 
+
 1. The producer publish a message to the fanout exchange, this message is then sent to queue 1 and queue 2.  
 
 2. A consumer picks up the message from queue 1 and processes it, if it fails, then the message is put on Dead Letter Queue 1.  
 
 3. Another consumer picks up the message from queue 2 and processes it, if it fails, then the message is put on Dead Letter Queue 2.
 
-
-<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/90f33f52-1e90-4e9a-8a1f-3ba78e8798e0" width="50%"> 
- 
-
 # RabbitMQ Setup
 
+### Docker
+
+RabbitMq is run locally using a Docker image.
+
+The command to run RabbitMQ in Docker is:
+
+`docker run -d --hostname rabbitmqhost --name rabbitmq -p 15672:15672 -p 5672:5672 rabbitmq:3-management`
+
+### RabbitMQ
+
 RabbitMQ is setup as in the diagram below.
+
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/2c6fefef-cf44-4037-8d34-d803afe044a8" width="50%"> 
 
 The **demo-dead-letter-exchange** binds to **demo-queue-1** and **demo-queue-2** queues.
 
 Both the queues then link to the dead letter exchanges (**demo-dead-letter-exchange-1**, **demo-dead-letter-exchange-2**) via the x-dead-letter-exchange argument in the queues (**demo-queue-1** and **demo-queue-2**).
 
 The two dead letter exchanges (**demo-dead-letter-exchange-1**, **demo-dead-letter-exchange-2**), then bind to the dead letter queues (**demo-dead-letter-queue-1** and **demo-dead-letter-queue-2**).
-
-<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/2c6fefef-cf44-4037-8d34-d803afe044a8" width="50%"> 
  
 # Exchanges
 
