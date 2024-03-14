@@ -1,31 +1,58 @@
-Welcome to the rabbitmq-dead-letter-queue wiki!
+
+This project demonstrates how to setup and use RabbitMQ dead letter queuing for use with a fanout exchange.
+
 
 # Overview
 
-![image](https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/90f33f52-1e90-4e9a-8a1f-3ba78e8798e0)
+The diagram below shows the process of the processing and consuming messages through a fanout exchange in RabbitMQ.
+
+1. The producer publish a message to the fanout exchange, this message is then sent to queue 1 and queue 2.  
+
+2. A consumer picks up the message from queue 1 and processes it, if it fails, then the message is put on Dead Letter Queue 1.  
+
+3. Another consumer picks up the message from queue 2 and processes it, if it fails, then the message is put on Dead Letter Queue 2.
+
+
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/90f33f52-1e90-4e9a-8a1f-3ba78e8798e0" width="50%"> 
+ 
+
+# RabbitMQ Setup
+
+RabbitMQ is setup as in the diagram below.
+
+The demo-dead-letter-exchange binds to demo-queue-1 and demo-queue-2 queues.
+
+Both the queues then link to the dead letter exchanges (dead-letter-exchange-1, dead-letter-exchange-2) via the x-dead-letter-exchange argument
+in the queues (demo-queue-1 and demo-queue-2).
+
+The two dead letter exchanges (dead-letter-exchange-1, dead-letter-exchange-2), then bind to the dead letter queues (demo-dead-letter-queue-1 and demo-dead-letter-queue-2).
+
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/2c6fefef-cf44-4037-8d34-d803afe044a8" width="50%"> 
+
+
 
 # Exchanges
 
 
-![image](https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/6dab4846-af5a-40be-bdf8-1641d8aec7e7)
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/6dab4846-af5a-40be-bdf8-1641d8aec7e7" width="50%"> 
  
 
-![image](https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/9bf2210a-a03c-4cb0-a1f0-d7739d543b84)
-![image](https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/40c3a3f8-9e48-4fd6-9ca1-d880cb89f151)
-![image](https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/e808bf54-bdd3-43b8-88c7-9f168937c780)
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/9bf2210a-a03c-4cb0-a1f0-d7739d543b84" width="50%"> 
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/40c3a3f8-9e48-4fd6-9ca1-d880cb89f151" width="50%"> 
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/e808bf54-bdd3-43b8-88c7-9f168937c780" width="50%"> 
  
  # Queues
 
-![image](https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/10ac7f9d-e677-42ac-888a-b7830f2e8ffa)
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/10ac7f9d-e677-42ac-888a-b7830f2e8ffa" width="50%"> 
 
 ## Main Queues
 
-![image](https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/6cbb6a1f-d437-487a-9d06-a8701619bb85)
-![image](https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/8e745f0f-4663-49bc-8182-c307fb326e18)
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/6cbb6a1f-d437-487a-9d06-a8701619bb85" width="50%"> 
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/8e745f0f-4663-49bc-8182-c307fb326e18" width="50%"> 
 
  
 
 ## Dead Letter Queues
  
-![image](https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/085e8265-e8b8-4981-9e90-56c03eab6f59)
-![image](https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/acc85d50-b395-4b7b-86f2-72194a50bd53)
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/085e8265-e8b8-4981-9e90-56c03eab6f59" width="50%"> 
+<img src="https://github.com/HammerheadShark666/rabbitmq-dead-letter-queue/assets/103519731/acc85d50-b395-4b7b-86f2-72194a50bd53" width="50%"> 
